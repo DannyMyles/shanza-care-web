@@ -196,15 +196,15 @@ export default function HomePage() {
       </section>
 
       {/* 9. Questions */}
-      <section className="border-t border-line bg-white py-20 sm:py-24">
+      <section className="bg-paper py-20 sm:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <SectionHeading eyebrow="Questions" title="You asked, we answered" />
             <ButtonLink href="/faq/" variant="outline" className="mt-8">All questions</ButtonLink>
           </Reveal>
-          <div className="divide-y divide-line border-y border-line lg:col-span-8">
+          <div className="space-y-3 lg:col-span-8">
             {faqs.slice(0, 4).map((f) => (
-              <details key={f.q} className="group py-5">
+              <details key={f.q} className="card group px-6 py-5 sm:px-7">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-800 transition-transform group-open:rotate-45">+</span>

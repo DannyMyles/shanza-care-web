@@ -41,7 +41,7 @@ export default function ServicesPage() {
       </PageHero>
 
       {pillars.map((p, n) => (
-        <section key={p.id} id={p.id} className={n % 2 ? "scroll-mt-20 border-y border-line bg-white py-20 sm:py-24" : "scroll-mt-20 py-20 sm:py-24"}>
+        <section key={p.id} id={p.id} className={n % 2 ? "scroll-mt-20 bg-paper py-20 sm:py-24" : "scroll-mt-20 py-20 sm:py-24"}>
           <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-4">
               <p className="eyebrow">{String(n + 1).padStart(2, "0")} · {p.lead}</p>
@@ -52,9 +52,9 @@ export default function ServicesPage() {
               </div>
               <ButtonLink href={whatsappLink(pillarAsk[p.id])} icon={<WhatsAppIcon className="size-5" />} className="mt-8 w-full sm:w-auto">{pillarCta[p.id]}</ButtonLink>
             </Reveal>
-            <ul className="divide-y divide-line border-y border-line lg:col-span-8">
+            <ul className="grid gap-5 lg:col-span-8">
               {servicesIn(p.id).map((s, i) => (
-                <Reveal as="li" key={s.slug} delay={0.05 * i} id={s.slug} className="scroll-mt-28 grid gap-5 py-9 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                <Reveal as="li" key={s.slug} delay={0.05 * i} id={s.slug} className="card scroll-mt-28 grid gap-5 p-7 sm:grid-cols-[3rem_1fr] sm:gap-6 sm:p-8">
                   <IconBox icon={serviceIcon(s.icon)} />
                   <div>
                     <h3 className="text-2xl">{s.title}</h3>

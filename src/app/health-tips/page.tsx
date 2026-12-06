@@ -52,7 +52,7 @@ export default function HealthTipsPage() {
         const more = related[topic.id]
         const Icon = more.icon
         return (
-          <section key={topic.id} id={topic.id} className={n % 2 ? "scroll-mt-20 border-y border-line bg-white py-16 sm:py-20" : "scroll-mt-20 py-16 sm:py-20"}>
+          <section key={topic.id} id={topic.id} className={n % 2 ? "scroll-mt-20 bg-paper py-16 sm:py-20" : "scroll-mt-20 py-16 sm:py-20"}>
             <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
               <Reveal className="lg:col-span-4">
                 <div className="lg:sticky lg:top-28">
@@ -65,9 +65,9 @@ export default function HealthTipsPage() {
                   </Link>
                 </div>
               </Reveal>
-              <ol className="divide-y divide-line border-y border-line lg:col-span-8">
+              <ol className="grid gap-4 lg:col-span-8">
                 {topic.tips.map((t, i) => (
-                  <Reveal as="li" key={t.title} delay={i * 0.05} className="grid gap-3 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+                  <Reveal as="li" key={t.title} delay={i * 0.05} className="card grid gap-3 p-6 sm:grid-cols-[3.5rem_1fr] sm:gap-6 sm:p-7">
                     <span className="text-2xl font-bold tracking-tight text-brand/40">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <h3 className="text-xl">{t.title}</h3>
