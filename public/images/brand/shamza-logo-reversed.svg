@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 140" role="img" aria-label="Shamza Care: Healthcare, Pharmacy &amp; Wellness">
+  <defs>
+    <linearGradient id="shz-ring-r" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F8BE6"/>
+      <stop offset="1" stop-color="#8CC4FF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 10)">
+    <path d="M104.43 48.09 A46 46 0 1 1 71.91 15.57" fill="none" stroke="url(#shz-ring-r)" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="92.53" cy="27.47" r="7.5" fill="#E6B65C"/>
+    <rect x="51" y="34" width="18" height="52" rx="6" fill="#FFFFFF"/>
+    <rect x="34" y="51" width="52" height="18" rx="6" fill="#FFFFFF"/>
+  </g>
+  <text x="148" y="80" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="1" fill="#FFFFFF">SHAMZA<tspan font-weight="500" fill="#8CC4FF" dx="14">CARE</tspan></text>
+  <text x="151" y="110" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4.2" fill="#A9C3E0">HEALTHCARE · PHARMACY · WELLNESS</text>
+</svg>

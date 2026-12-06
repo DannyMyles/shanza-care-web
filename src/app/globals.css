@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/*
+ * Shamza Care, on the Quality Care website template (one typeface, generous space, quiet pages,
+ * light buttons). Colours come from the Shamza logo: navy for text and dark bands, medical blue for
+ * accents, a touch of gold. No green.
+ */
+@theme {
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif; /* one typeface site-wide: the logo's */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b2545; /* headings, darkest text */
+  --color-night: #0b2545; /* dark bands */
+  --color-brand: #1565c0; /* the accent: lines, icons */
+  --color-brand-600: #1559ab; /* accent for small text on light; 5.9:1 on mist */
+  --color-brand-soft: #8cc0f5; /* accent on dark bands */
+  --color-brand-100: #e3f0fb; /* light buttons and icon boxes */
+  --color-brand-200: #cfe3f7; /* their hover */
+  --color-brand-800: #0d3f8a; /* text on brand-100/200: 8:1 or better */
+  --color-gold: #e6b65c;
+  --color-mist: #f7fafd; /* page background */
+  --color-paper: #eef3f9; /* alternate sections */
+  --color-slate: #34445e; /* body text */
+  --color-muted: #566a86; /* secondary text; 5:1 on mist */
+  --color-line: #dce5ef;
+
+  --shadow-soft: 0 1px 2px rgb(11 37 69 / 0.04), 0 12px 32px -14px rgb(11 37 69 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 37 69 / 0.05), 0 30px 60px -28px rgb(11 37 69 / 0.35);
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Entrance for content on the first screen. Pure CSS, so it starts with the first paint. */
+  --animate-rise: rise 0.9s var(--ease-luxe) both;
+  --animate-page: rise 0.45s var(--ease-luxe) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-kenburns: kenburns 9s ease-out both;
+  @keyframes kenburns {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes rise {
+    from { opacity: 0.01; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    /* 17px base: everything sized in rem grows with it. */
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3rem; }
+}
+
+/* Small spaced capitals above headings. */
+@utility eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
+}
+
+/* The navy band behind page openings: soft blue light, no photograph needed. */
+@utility band-navy {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(70% 60% at 85% 0%, rgb(21 101 192 / 0.55), transparent),
+    radial-gradient(50% 50% at 0% 100%, rgb(47 139 230 / 0.35), transparent);
+}
+
+/* A page that ends on the call to action runs straight into the footer. */
+main:has(section.cta-band:last-of-type) + footer { margin-top: 0; }
+
+/* Long-form text on the legal pages. */
+@utility prose-shamza {
+  line-height: 1.75;
+  & > * + * { margin-top: 1rem; }
+  & ul { list-style: disc; padding-left: 1.25rem; }
+  & ul > li + li { margin-top: 0.4rem; }
+  & li::marker { color: var(--color-brand); }
+  & a { color: var(--color-brand-800); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(21 101 192 / 0.4); text-underline-offset: 3px; }
+  & a:hover { text-decoration-color: var(--color-brand); }
+  & strong { color: var(--color-ink); }
+}
+
+/* Every card on the site: white, rounded, a soft shadow and no outline. */
+@utility card {
+  background-color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgb(11 37 69 / 0.04), 0 10px 30px -12px rgb(11 37 69 / 0.14);
+}
