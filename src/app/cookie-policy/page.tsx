@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 }
 
 /**
- * Accurate for the site as built: it sets no cookies and stores nothing in the browser (no analytics,
- * no localStorage). Update this page, and add a consent banner, before adding analytics or any embed.
+ * Accurate for the site as built: it sets no cookies and no analytics; the only thing kept in the browser
+ * is the cookie notice's "seen" note in localStorage. Update this page, and add a consent banner, before
+ * adding analytics or any embed.
  */
 export default function CookiePage() {
   return (
@@ -25,13 +26,13 @@ export default function CookiePage() {
           title: "Cookies we use",
           body: (
             <>
-              <p>This website does not set any cookies, and it does not store anything else in your browser.</p>
+              <p>This website does not set any cookies.</p>
               <ul>
                 <li>No advertising cookies.</li>
                 <li>No analytics or visitor-tracking cookies.</li>
                 <li>No social media trackers or embedded content that sets its own cookies.</li>
               </ul>
-              <p>Because of this, we don&apos;t ask you to accept cookies when you visit.</p>
+              <p>Because of this, there is nothing to accept. On your first visit a short notice tells you so. When you close it, your browser keeps a small note (in its local storage, not a cookie) so the notice doesn&apos;t appear again. The note holds nothing about you and never leaves your device.</p>
             </>
           ),
         },

@@ -171,7 +171,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 flex flex-col overflow-y-auto bg-mist px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 flex flex-col overflow-y-auto overscroll-contain bg-mist px-4 pb-8 pt-24 sm:px-8 lg:hidden [@media(max-height:500px)]:pt-20"
           >
             <nav aria-label="Mobile" className="flex flex-col">
               {[{ href: "/", label: "Home" }, ...nav].map((item, i) => (
@@ -182,11 +182,11 @@ export function Header() {
                   transition={{ delay: 0.06 * i + 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="border-b border-line"
                 >
-                  <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="block py-4 text-3xl font-semibold text-ink aria-[current=page]:text-brand-600">
+                  <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="block py-3.5 text-[1.75rem] font-semibold leading-tight text-ink aria-[current=page]:text-brand-600 sm:text-3xl [@media(max-height:500px)]:py-2 [@media(max-height:500px)]:text-xl">
                     {item.label}
                   </Link>
                   {item.href === "/services/" && (
-                    <div className="-mt-1 flex flex-wrap gap-2 pb-4">
+                    <div className="-mt-1 flex flex-wrap gap-2 pb-4 [@media(max-height:500px)]:pb-2">
                       {pillars.map((p) => (
                         <Link key={p.id} href={`/services/#${p.id}`} className="bg-brand-100 px-3 py-1.5 text-sm font-semibold text-brand-800">{p.title}</Link>
                       ))}
@@ -195,7 +195,7 @@ export function Header() {
                 </motion.div>
               ))}
             </nav>
-            <div className="mt-auto space-y-3 pt-10">
+            <div className="mt-auto grid gap-3 pt-8 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:pt-5">
               <a href={whatsappLink(bookVisit.text)} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center gap-2.5 bg-brand-100 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-brand-800">
                 <WhatsAppIcon className="size-5" /> {bookVisit.label}
               </a>
