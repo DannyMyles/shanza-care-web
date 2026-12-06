@@ -9,7 +9,7 @@ Shamza is presented as more than a clinic: three pillars from its logo, **Health
 check-ups), **Pharmacy** (prescriptions, everyday medicines, pharmacist advice, repeat medicines) and **Wellness**
 (vitamins, mother and baby, personal care and devices).
 
-Pages: Home, About, Services (grouped by pillar), Branches, Health Tips, FAQ, Contact, Privacy Policy, Terms of Use, Cookie Policy. The site sets no cookies; a slim first-visit notice says so (closing it is remembered in localStorage, not a cookie). Replace it with a consent banner and update the Cookie Policy before adding analytics. All text lives in `src/content/site.ts`.
+Pages: Home, About, Services (grouped by pillar), Branches, Health Tips, FAQ, Contact, Privacy Policy, Terms of Use, Cookie Policy. Cookies: an Accept / Reject banner as on the Quality Care site (`components/cookie-banner.tsx`, `lib/consent.ts`); "Cookie settings" in the footer reopens it. The answer is kept in localStorage, not a cookie, and a tiny `<head>` script stops the banner flashing for returning visitors. The site sets no cookies today, so both answers behave the same; load any future map, analytics or embed only when `useConsent()` returns "accepted", and list it in the Cookie Policy. All text lives in `src/content/site.ts`.
 
 ## Design notes
 

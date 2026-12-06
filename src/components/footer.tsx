@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Mail, Phone } from "lucide-react"
 import { Logo } from "./logo"
 import { WhatsAppIcon } from "./icons"
+import { CookieSettingsLink } from "./cookie-banner"
 import { nav, pillars, site, whatsappLink } from "@/content/site"
 
 const explore = [{ label: "Home", href: "/" }, ...nav.slice(0, 2), { label: "Branches", href: "/branches/" }, nav[2], { label: "FAQ", href: "/faq/" }, nav[3]]
@@ -63,6 +64,7 @@ export function Footer() {
             {legal.map((l) => (
               <li key={l.href}><Link href={l.href} className="transition-colors hover:text-white">{l.label}</Link></li>
             ))}
+            <li><CookieSettingsLink className="transition-colors hover:text-white" /></li>
             <li>Website by NexaGen Solutions</li>
           </ul>
         </div>

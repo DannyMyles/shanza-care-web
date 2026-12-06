@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 /**
  * Accurate for the site as built: it sets no cookies and no analytics; the only thing kept in the browser
- * is the cookie notice's "seen" note in localStorage. Update this page, and add a consent banner, before
- * adding analytics or any embed.
+ * is the cookie banner's answer in localStorage. Anything added later that sets cookies must be listed
+ * here and load only after "Accept" (see useConsent in lib/consent.ts).
  */
 export default function CookiePage() {
   return (
@@ -32,7 +32,21 @@ export default function CookiePage() {
                 <li>No analytics or visitor-tracking cookies.</li>
                 <li>No social media trackers or embedded content that sets its own cookies.</li>
               </ul>
-              <p>Because of this, there is nothing to accept. On your first visit a short notice tells you so. When you close it, your browser keeps a small note (in its local storage, not a cookie) so the notice doesn&apos;t appear again. The note holds nothing about you and never leaves your device.</p>
+              <p>Your browser keeps one small note: your answer to our cookie banner, saved in its local storage (not a cookie) so we don&apos;t ask again. It holds nothing about you and never leaves your device.</p>
+            </>
+          ),
+        },
+        {
+          id: "your-choice",
+          title: "Your choice",
+          body: (
+            <>
+              <p>On your first visit we ask whether you accept optional cookies:</p>
+              <ul>
+                <li><strong>Accept</strong>: if we add optional features that set cookies, such as a map, they load by themselves.</li>
+                <li><strong>Reject</strong>: only what the website needs to work. Optional features stay off.</li>
+              </ul>
+              <p>Today the website has no optional features, so both choices work the same way. You can change your answer at any time with <strong>Cookie settings</strong> at the bottom of every page.</p>
             </>
           ),
         },
@@ -51,7 +65,7 @@ export default function CookiePage() {
           title: "Changes to this policy",
           body: (
             <p>
-              If we ever start using cookies, we will update this page and ask for your consent first where the law requires it. Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>. See also our <Link href="/privacy-policy/">Privacy Policy</Link>.
+              If we add anything that sets cookies, we will list it on this page, and it will load only for visitors who accepted. Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>. See also our <Link href="/privacy-policy/">Privacy Policy</Link>.
             </p>
           ),
         },

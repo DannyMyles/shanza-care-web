@@ -141,3 +141,12 @@ main:has(section.cta-band:last-of-type) + footer { margin-top: 0; }
   border-radius: var(--radius-lg);
   box-shadow: 0 1px 2px rgb(11 37 69 / 0.04), 0 10px 30px -12px rgb(11 37 69 / 0.14);
 }
+
+/* Visitors who already chose never see the cookie banner, not even for a frame (set by the <head> script). */
+html[data-consent-set] .consent-banner:not([data-reopened]) { display: none; }
+
+/* On phones the cookie banner and the WhatsApp button would overlap; the button waits until it's answered. */
+@media (width < 40rem) {
+  html:not([data-consent-set]) .wa-widget,
+  html[data-consent-open] .wa-widget { display: none; }
+}

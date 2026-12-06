@@ -86,7 +86,7 @@ export default function PrivacyPage() {
         {
           id: "cookies",
           title: "Cookies",
-          body: <p>This website does not use cookies or track you from one site to another. The only thing it keeps in your browser is a note that you have closed the cookie notice. See our <Link href="/cookie-policy/">Cookie Policy</Link>.</p>,
+          body: <p>This website does not use cookies or track you from one site to another. The only thing it keeps in your browser is your answer to our cookie banner. See our <Link href="/cookie-policy/">Cookie Policy</Link>.</p>,
         },
         {
           id: "your-rights",

@@ -55,7 +55,7 @@ export function WhatsAppWidget() {
       aria-label="WhatsApp chat"
       ref={panelRef}
       className={cn(
-        "fixed bottom-4 right-4 z-40 flex flex-col items-end transition-[opacity,translate] duration-300 md:bottom-6 md:right-6",
+        "wa-widget fixed bottom-4 right-4 z-40 flex flex-col items-end transition-[opacity,translate] duration-300 md:bottom-6 md:right-6",
         shown ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
       aria-hidden={!shown || undefined}

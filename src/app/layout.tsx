@@ -4,7 +4,8 @@ import "./globals.css"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppWidget } from "@/components/whatsapp-widget"
-import { CookieNotice } from "@/components/cookie-notice"
+import { CookieBanner } from "@/components/cookie-banner"
+import { consentScript } from "@/lib/consent-script"
 import { Providers } from "@/components/providers"
 import { site } from "@/content/site"
 
@@ -37,7 +38,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-KE" className={inter.variable}>
+    // suppressHydrationWarning: the head script may add data-consent-set to <html> before React loads.
+    <html lang="en-KE" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: consentScript }} />
+      </head>
       <body>
         <a href="#main" className="sr-only z-[60] rounded-lg bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
@@ -47,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppWidget />
-          <CookieNotice />
+          <CookieBanner />
         </Providers>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
